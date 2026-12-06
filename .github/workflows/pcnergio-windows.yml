@@ -114,6 +114,10 @@ jobs:
         sub(cfg, 'pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];', 'pub const RENDEZVOUS_SERVERS: &[&str] = &["support.pcnergio.gr"];')
         sub(cfg, 'pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";', 'pub const RS_PUB_KEY: &str = "MRIOBPPF5fTUXU0cymxbUGt5uZQ3q4WKG3UoSvl8WzE=";')
         sub(cfg, 'pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());', 'pub static ref APP_NAME: RwLock<String> = RwLock::new("PCnergio".to_owned());')
+        # Client side: one-time password is always digits only (enforced, cannot be changed in settings)
+        sub(cfg, 'pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = Default::default();', 'pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(vec![("allow-numeric-one-time-password".to_owned(), "Y".to_owned())].into_iter().collect());')
+        # Technician side: new sessions open with "Scale adaptive" (can still be changed per session)
+        sub(cfg, 'pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();', 'pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(vec![("view_style".to_owned(), "adaptive".to_owned())].into_iter().collect());')
         sub("Cargo.toml", 'ProductName = "RustDesk"', 'ProductName = "PCnergio"')
         sub("Cargo.toml", 'FileDescription = "RustDesk Remote Desktop"', 'FileDescription = "PCnergio Remote Support"')
         rc = "flutter/windows/runner/Runner.rc"
